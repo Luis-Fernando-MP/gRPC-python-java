@@ -1,0 +1,37 @@
+# --- Python (server/) ---
+__pycache__/
+*.py[oc]
+*.egg-info
+build/
+dist/
+wheels/
+
+# Virtual environments
+.venv/
+.env/
+venv/
+ENV/
+db/*
+
+# --- Java (client/) ---
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+
+# Maven / Gradle
+target/
+out/
+.build/
+.gradle/
+.mvn/
+
+# IDEs / Tools
+.idea/
+.vscode/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

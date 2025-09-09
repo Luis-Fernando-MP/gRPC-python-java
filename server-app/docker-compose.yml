@@ -1,0 +1,38 @@
+version: '3.9'
+
+services:
+  python:
+    build: .
+    container_name: server
+    ports:
+      - '${SERVER_PORT}:${SERVER_PORT}'
+    depends_on:
+      app_db:
+        condition: service_healthy
+    environment:
+      DB_HOST: app_db
+      DB_PORT: 3306
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+
+  app_db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - '${DB_PORT}:3306'
+    volumes:
+      - ./db:/var/lib/mysql
+      - ./init/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost', '-u${DB_USER}', '-p${DB_PASSWORD}']
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 60s

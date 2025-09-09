@@ -1,0 +1,100 @@
+syntax = "proto3";
+
+package pedidos;
+
+service PedidosService {
+  rpc RegistrarPedido (RegistroPedidoRequest) returns (RegistroPedidoResponse) {}
+  rpc ConsultarPedido (ConsultarPedidoRequest) returns (ConsultarPedidoResponse) {}
+  rpc ListarPedidos (ListarPedidosRequest) returns (ListarPedidosResponse) {}
+  rpc ConsultarInventario (ConsultarInventarioRequest) returns (ConsultarInventarioResponse) {}
+  rpc ListarEventos (ListarEventosRequest) returns (ListarEventosResponse) {}
+  rpc ActualizarEstadoPedido (ActualizarEstadoPedidoRequest) returns (ActualizarEstadoPedidoResponse) {}
+}
+
+message RegistroPedidoRequest {
+  string tipo_mueble = 1;
+  int32 cantidad = 2;
+}
+
+message RegistroPedidoResponse {
+  string mensaje = 1;
+  int32 id_pedido = 2;
+  string estado = 3;
+  repeated MaterialRequerido materiales_requeridos = 4;
+}
+
+message ConsultarPedidoRequest {
+  int32 id_pedido = 1;
+}
+
+message ConsultarPedidoResponse {
+  int32 id_pedido = 1;
+  string tipo_mueble = 2;
+  int32 cantidad = 3;
+  string fecha = 4;
+  string estado = 5;
+  repeated MaterialRequerido materiales_requeridos = 6;
+  repeated MaterialConsumido materiales_consumidos = 7;
+}
+
+message ListarPedidosRequest {}
+
+message ListarPedidosResponse {
+  repeated Pedido pedidos = 1;
+}
+
+message Pedido {
+  int32 id_pedido = 1;
+  string tipo_mueble = 2;
+  int32 cantidad = 3;
+  string fecha = 4;
+  string estado = 5;
+}
+
+message ConsultarInventarioRequest {}
+
+message ConsultarInventarioResponse {
+  repeated Material material = 1;
+}
+
+message Material {
+  int32 id_material = 1;
+  string nombre = 2;
+  int32 cantidad_disponible = 3;
+}
+
+message ListarEventosRequest {}
+
+message ListarEventosResponse {
+  repeated Evento eventos = 1;
+}
+
+message Evento {
+  int32 id_evento = 1;
+  string tipo_evento = 2;
+  string descripcion = 3;
+  string fecha = 4;
+  int32 id_pedido = 5;
+}
+
+message ActualizarEstadoPedidoRequest {
+  int32 id_pedido = 1;
+  string nuevo_estado = 2;
+}
+
+message ActualizarEstadoPedidoResponse {
+  string mensaje = 1;
+  bool exito = 2;
+}
+
+message MaterialRequerido {
+  int32 id_material = 1;
+  string nombre_material = 2;
+  int32 cantidad_requerida = 3;
+}
+
+message MaterialConsumido {
+  int32 id_material = 1;
+  string nombre_material = 2;
+  int32 cantidad_consumida = 3;
+}
